@@ -1,0 +1,27 @@
+html, body {
+    color-scheme: dark;
+    background: #101218;
+}
+
+#terminal {
+    box-sizing: border-box;
+    padding: 8px;
+}
+
+.xterm-viewport {
+    scrollbar-color: #394150 #101218;
+    scrollbar-width: thin;
+}
+
+.xterm-viewport::-webkit-scrollbar {
+    width: 7px;
+}
+
+.xterm-viewport::-webkit-scrollbar-track {
+    background: #101218;
+}
+
+.xterm-viewport::-webkit-scrollbar-thumb {
+    background: #394150;
+    border-radius: 6px;
+}

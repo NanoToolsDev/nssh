@@ -1,0 +1,78 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="nssh.App"
+             xmlns:local="using:nssh"
+             RequestedThemeVariant="Dark">
+    <Application.Resources>
+        <SolidColorBrush x:Key="TabItemHeaderSelectedPipeFill">#2F6FEB</SolidColorBrush>
+        <SolidColorBrush x:Key="ComboBoxDropDownBackground">#101218</SolidColorBrush>
+        <SolidColorBrush x:Key="MenuFlyoutPresenterBackground">#101218</SolidColorBrush>
+        <SolidColorBrush x:Key="FlyoutPresenterBackground">#101218</SolidColorBrush>
+        <SolidColorBrush x:Key="ToolTipBackground">#101218</SolidColorBrush>
+        <SolidColorBrush x:Key="ComboBoxBackground">#151922</SolidColorBrush>
+        <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver">#151922</SolidColorBrush>
+        <SolidColorBrush x:Key="ComboBoxBackgroundPressed">#151922</SolidColorBrush>
+        <SolidColorBrush x:Key="TextControlBackground">#151922</SolidColorBrush>
+        <SolidColorBrush x:Key="TextControlBackgroundPointerOver">#151922</SolidColorBrush>
+        <SolidColorBrush x:Key="TextControlBackgroundFocused">#151922</SolidColorBrush>
+        <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver">#1F2633</SolidColorBrush>
+        <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected">#1F2633</SolidColorBrush>
+        <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver">#1F2633</SolidColorBrush>
+        <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPointerOver">#1F2633</SolidColorBrush>
+        <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush">#262C38</SolidColorBrush>
+        <SolidColorBrush x:Key="MenuFlyoutPresenterBorderBrush">#262C38</SolidColorBrush>
+        <SolidColorBrush x:Key="FlyoutBorderThemeBrush">#262C38</SolidColorBrush>
+        <SolidColorBrush x:Key="ToolTipBorderBrush">#262C38</SolidColorBrush>
+    </Application.Resources>
+    <Application.Styles>
+        <Fluent2Theme />
+        <Style Selector="Window">
+            <Setter Property="Background" Value="#101218" />
+        </Style>
+        <Style Selector="Button">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="MinHeight" Value="0" /><Setter Property="Background" Value="#151922" />
+        </Style>
+        <Style Selector="Button.flat">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="Button.primary">
+            <Setter Property="Background" Value="#2F6FEB" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#4480F0" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="TextBox">
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="MinHeight" Value="28" />
+        </Style>
+        <Style Selector="ListBoxItem">
+            <Setter Property="Padding" Value="8,5" />
+            <Setter Property="CornerRadius" Value="4" />
+        </Style>
+        <Style Selector="TabItem">
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="MinHeight" Value="40" />
+            <Setter Property="Padding" Value="14,4,8,4" /><Setter Property="Margin" Value="2,3,2,0" /><Setter Property="CornerRadius" Value="6,6,0,0" />
+        </Style>
+        <Style Selector="TabItem:selected /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="#1F2633" />
+        </Style>
+    <Style Selector="ContextMenu, MenuFlyoutPresenter, FlyoutPresenter, ToolTip">
+            <Setter Property="Background" Value="#101218" />
+            <Setter Property="BorderBrush" Value="#262C38" />
+        </Style>
+        <Style Selector="ComboBox">
+            <Setter Property="Background" Value="#151922" />
+        </Style>
+        <Style Selector="ComboBox /template/ Border#PopupBorder">
+            <Setter Property="Background" Value="#101218" />
+            <Setter Property="BorderBrush" Value="#262C38" />
+        </Style>
+    </Application.Styles>
+</Application>

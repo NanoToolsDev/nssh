@@ -1,0 +1,10 @@
+bin/
+obj/
+dist/
+tools/
+.vs/
+*.user
+*.msi
+*.nssh
+*.bak
+*.old
