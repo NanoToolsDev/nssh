@@ -4,7 +4,7 @@ A small, free SSH manager for Windows. SSH, Remote Desktop, file transfer and se
 
 ![nssh with an SSH terminal open](docs/nssh.png)
 
-**[Download nssh](https://github.com/NanoToolsDev/nssh/releases/latest/download/nssh.msi)** for 64-bit Windows 10 and 11
+**[Website](https://n-tools.pages.dev/nssh)** | **[Download nssh](https://github.com/NanoToolsDev/nssh/releases/latest/download/nssh.msi)** for 64-bit Windows 10 and 11
 
 Windows may say "Windows protected your PC", because the installer is not signed yet. Select **More info**, then **Run anyway**. Each release lists the installer's SHA-256 hash, so you can check your download.
 
