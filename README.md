@@ -2,7 +2,7 @@
 
 A small, free SSH manager for Windows. SSH, Remote Desktop, file transfer and serial console in one window, with an encrypted vault for your logins.
 
-![nssh with an SSH terminal open](website/nssh.png)
+![nssh with an SSH terminal open](docs/nssh.png)
 
 **[Download nssh](https://github.com/NanoToolsDev/nssh/releases/latest/download/nssh.msi)** for 64-bit Windows 10 and 11
 
