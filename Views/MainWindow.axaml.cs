@@ -622,7 +622,6 @@ private async Task BrowseVault(TextBox path)
         var end = Row(
             Tool("", "M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z", "Settings", () => _ = SettingsDialog()),
             Tool("", "M5,4A4,4 0 1 0 5,12A4,4 0 0 0 8.7,9.5H11V12H13V9.5H15V6.5H8.7A4,4 0 0 0 5,4Z", "Change vault password", () => _ = ChangeMasterPassword()),
-            Tool("", "M8,1L14,3V8C14,12 11,14 8,15C5,14 2,12 2,8V3Z", "Restart as administrator", () => _ = RestartElevated()),
             Tool("", "M4,7V5A4,4 0 0 1 12,5V7H13V15H3V7ZM6,7H10V5A2,2 0 0 0 6,5Z", "Lock vault", Lock));
 
         var bar = new DockPanel { Margin = new Thickness(6, 4) };
@@ -1489,21 +1488,6 @@ if (!int.TryParse(port.Text, out int parsedPort) || parsedPort is < 1 or > 65535
             Note("Vault password changed.");
         }
         catch (Exception e) { await Alert("Password change failed", e.Message); }
-    }
-
-    private async Task RestartElevated()
-    {
-        if (!OperatingSystem.IsWindows()) return;
-        if (!await Confirm("Restart elevated?", "Close all sessions and relaunch nssh as Administrator? You will unlock the vault again.")) return;
-        try
-        {
-            string exe = Environment.ProcessPath ?? throw new InvalidOperationException("Cannot locate executable.");
-            // This button restarts the entire app; it does not elevate only one tab.
-            Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true, Verb = "runas" });
-            Close();
-        }
-        catch (System.ComponentModel.Win32Exception) { Note("Elevation was canceled or failed."); }
-        catch (Exception e) { await Alert("Elevation failed", e.Message); }
     }
 
     private readonly SemaphoreSlim _checkLimit = new(20);
